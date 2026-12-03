@@ -4,13 +4,7 @@ A self-directed MySQL and Python analytics project extended into a working **Fas
 
 ![DailyNest desktop storefront](docs/screenshots/dailynest-desktop.png)
 
-**Run and check it:** [Line-by-line Windows commands and example shopping journey](docs/CHECK_EVERYTHING.md)
-
-**Project guides:** [55-step build guide](docs/BUILD_FROM_START.md) · [Roadmap status](docs/ROADMAP_STATUS.md) · [Verification results](docs/VERIFICATION.md)
-
 **Project report:** [Self-directed project overview PDF](project_overview.pdf) · [Editable Word report](docs/DailyNest_Project_Report.docx)
-
-Public deployment is deferred. There is no live hosted URL yet.
 
 ## What works
 
@@ -38,11 +32,9 @@ flowchart LR
     O --> F
 ```
 
-Read [architecture and transaction diagrams](docs/ARCHITECTURE.md) and [API examples](docs/API.md).
-
 ## How to run DailyNest
 
-If you have already completed setup, use only these steps. Make sure MySQL is running.
+If already completed setup, use only these steps. Make sure MySQL is running.
 
 **1. Open PowerShell in the project folder and start the backend:**
 
@@ -117,10 +109,6 @@ Remove-Item Env:DEMO_PASSWORD
 
 Choose your own password. This explicit local operation enables C101's existing customer record; it does not change customer/order history. It refuses to overwrite an existing account. Sign in using that email/password, then open Profile -> Admin workspace. Public registration always creates a customer role.
 
-### Optional small SQLite web smoke demo
-
-If MySQL is unavailable, set `DATABASE_URL=sqlite:///./tmp/shop.db` in your shell, create `tmp`, then run Alembic and backend.seed. The web application works with a smaller deterministic catalog. **The original analytical SQL and pipeline still require MySQL.** Remove that override before switching back to MySQL.
-
 ## Docker setup
 
 Docker Desktop/Compose is required. Fill `.env` with a random JWT_SECRET, nonempty DB_PASSWORD and a different MYSQL_ROOT_PASSWORD. CORS_ORIGINS should include http://localhost:8080.
@@ -133,7 +121,7 @@ docker compose exec backend python -m ecommerce_analytics --as-of 2026-09-18
 
 Open [Docker storefront](http://localhost:8080). MySQL, API and frontend run separately, with a one-shot migration service and health checks. Data persists in the mysql_data volume. `docker compose down` stops services while retaining data. Do not remove the volume unless you intend to delete the demo database.
 
-Docker configuration is included; local Docker execution was unavailable in this environment. The prepared CI workflow builds images when pushed. See [deployment preparation](docs/DEPLOYMENT.md) for HTTPS, hosting and future GitHub work.
+Docker configuration is included; local Docker execution was unavailable in this environment. The prepared CI workflow builds images when pushed. S
 
 ## Environment variables
 
@@ -184,7 +172,7 @@ After original database setup and Python installation, these still work:
 .venv/Scripts/python.exe run_pipeline.py --as-of 2026-09-18 --no-write
 ```
 
-The system still answers all 16 business questions about customer spending/frequency, prospects/repeat buyers, inactivity/risk, observed lifetime value, favorite categories, product profit, co-purchases, declining sales, view conversion, recommendations and RFM segments. Read [question commands](docs/QUESTION_COMMANDS.md), [original walkthrough](docs/PROJECT_WALKTHROUGH.md) and [demo guide](docs/DEMO_GUIDE.md).
+The system still answers all 16 business questions about customer spending/frequency, prospects/repeat buyers, inactivity/risk, observed lifetime value, favorite categories, product profit, co-purchases, declining sales, view conversion, recommendations and RFM segments.
 
 ## Repository map
 
@@ -216,5 +204,3 @@ docs/                        Guides, diagrams, screenshots, evidence
 - Native dialogs, visible focus states, labels and responsive layouts support accessibility. Automated axe checks pass on covered pages; manual assistive-technology review remains a separate task.
 - No offline checkout/PWA/IndexedDB/Redis was added without a demonstrated need. Static files are cached safely; private API responses are not.
 - Future work: public deployment, password recovery/email verification, real payments/shipping/refunds, production-sized performance testing, data retention and operational alerts. The product illustrations are decorative, not photographs of real inventory.
-
-See [roadmap status](docs/ROADMAP_STATUS.md) for an honest item-by-item accounting. Contributions should follow [CONTRIBUTING.md](CONTRIBUTING.md).

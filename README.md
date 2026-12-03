@@ -55,7 +55,7 @@ If port 5173 is already in use, open the link first: the frontend may already be
 
 You do not need to reinstall packages, run migrations, seed data, or run tests every time you open the site. First-time setup is below; testing commands are in **Run checks**.
 
-## First-time setup: extend your existing MySQL project
+## For First-time setup: extending an existing MySQL project
 
 Use Python 3.12, Node.js 22.12+ and MySQL 8.0+. Commands below use PowerShell from the repository root.
 
@@ -123,19 +123,6 @@ Open [Docker storefront](http://localhost:8080). MySQL, API and frontend run sep
 
 Docker configuration is included; local Docker execution was unavailable in this environment. The prepared CI workflow builds images when pushed. S
 
-## Environment variables
-
-| Variable | Purpose |
-|---|---|
-| DB_HOST / DB_PORT / DB_NAME | MySQL host, port and database |
-| DB_USER / DB_PASSWORD | Server-only database credentials |
-| DATABASE_URL | Optional SQLAlchemy override for API/migrations; original CLI uses DB_* |
-| JWT_SECRET | Required random signing key, at least 32 characters |
-| CORS_ORIGINS | Comma-separated explicit frontend origins |
-| COOKIE_SECURE | false only for local HTTP; true behind production HTTPS |
-| MYSQL_ROOT_PASSWORD | Docker database initialization; not the API's database account |
-| DEMO_PASSWORD | Temporary local variable used only to enable a demo account |
-| VITE_API_URL | Frontend API path; defaults to /api/v1; never contains secrets |
 
 ## Run checks
 
@@ -173,34 +160,3 @@ After original database setup and Python installation, these still work:
 ```
 
 The system still answers all 16 business questions about customer spending/frequency, prospects/repeat buyers, inactivity/risk, observed lifetime value, favorite categories, product profit, co-purchases, declining sales, view conversion, recommendations and RFM segments.
-
-## Repository map
-
-```text
-sql/                         Original schema, seed, views and business questions
-src/ecommerce_analytics/      Original Python analytics package
-tests/                       Original algorithm tests
-backend/app/core/            Settings, database engine, security
-backend/app/models/          SQLAlchemy table definitions
-backend/app/schemas/          Pydantic contracts
-backend/app/repositories/     Catalog, cart-read and recommendation queries
-backend/app/services/         Authentication and transactional order rules
-backend/app/routes/           Versioned HTTP endpoints and dependencies
-backend/migrations/          Alembic revisions
-backend/tests/               API and database behavior tests
-frontend/src/                React components, pages, client, types and auth
-frontend/tests/              Component and Playwright tests
-.github/workflows/ci.yml      Prepared continuous integration
-reports/                     Generated CSV outputs (ignored)
-docs/                        Guides, diagrams, screenshots, evidence
-```
-
-## Design decisions and limits
-
-- Existing analytical functions and table names stay compatible. Pending/confirmed orders do not enter the original completed-purchase analysis until shipped/delivered (or paid for legacy orders).
-- Backend prices, row locks, transactions and customer-scoped idempotency protect checkout. Product totals shown in the browser are not trusted.
-- Refresh cookies are HttpOnly and access tokens remain in memory. Ownership checks run server-side. Passwords use Argon2 and roles cannot be selected at registration.
-- Saved recommendation reasons do not expose another customer's code through the public API. CTR measures recorded clicks/impressions, not causal sales attribution.
-- Native dialogs, visible focus states, labels and responsive layouts support accessibility. Automated axe checks pass on covered pages; manual assistive-technology review remains a separate task.
-- No offline checkout/PWA/IndexedDB/Redis was added without a demonstrated need. Static files are cached safely; private API responses are not.
-- Future work: public deployment, password recovery/email verification, real payments/shipping/refunds, production-sized performance testing, data retention and operational alerts. The product illustrations are decorative, not photographs of real inventory.

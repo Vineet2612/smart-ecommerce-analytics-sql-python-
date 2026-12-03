@@ -4,7 +4,7 @@ A self-directed MySQL and Python analytics project extended into a working **Fas
 
 ![DailyNest desktop storefront](docs/screenshots/dailynest-desktop.png)
 
-**Project report:** [Self-directed project overview PDF](project_overview.pdf) · [Editable Word report](docs/DailyNest_Project_Report.pdf)
+**Project report:** [Self-directed project overview PDF](project_overview.pdf) · [Final Report}(docs/DailyNest_Project_Report.pdf)
 
 ## What works
 

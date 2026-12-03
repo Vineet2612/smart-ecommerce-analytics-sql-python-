@@ -78,12 +78,6 @@ The API uses MySQL READ COMMITTED isolation with explicit customer/product locks
 
 `orders.status` gains `confirmed`; existing `paid`, `shipped`, `delivered`, `cancelled` and `refunded` records remain valid. The original analytics definition remains paid/shipped/delivered. A pending or merely confirmed order does not count as a completed purchase. The storefront uses demonstration cash on delivery and does not integrate a payment provider.
 
-## Recommendation behavior
-
-The batch pipeline still performs customer-based cosine similarity. The API reads the saved recommendations, excludes completed purchases again, and removes hidden/out-of-stock products. It fills remaining places with popular available products, then catalog products when there is no sales history. The public reason does not disclose the other customer's code from the internal analytical output.
-
-A card records an impression after at least half the card becomes visible. Clicks reference a real impression belonging to the same customer and product. Each impression can count at most one click. CTR is recorded clicks / recorded impressions. Purchase events count order lines when orders are placed; this is not the same as paid revenue or attribution to a particular recommendation. The analytics endpoint states this distinction.
-
 ## Cache and browser storage
 
 TanStack Query caches GET data for one minute and retries only network/server errors, at most twice. Mutations are never automatically retried. Cart and order mutations invalidate their dependent queries; login/logout clears the query cache. Refresh cookies are never read by JavaScript. Only the compact-card preference goes into localStorage. The order retry key lives in a ref for the active checkout page; it is not a durable offline order queue.

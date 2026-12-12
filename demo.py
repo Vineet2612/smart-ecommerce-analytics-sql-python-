@@ -46,7 +46,6 @@ def main() -> None:
     print(c101.to_string(index=False))
 
     print("\nDemo complete. CSV reports are available in the reports folder.")
-    print("See docs/DEMO_GUIDE.md for all business questions and result explanations.")
 
 
 if __name__ == "__main__":

@@ -83,13 +83,13 @@ def account(engine, email, password, role):
         )
         if not uid:
             raise ValueError(
-                "Register the account first or choose an existing seeded email."
+                "Register the account first or choose an existing email."
             )
         if db.scalar(
             select(accounts.c.customer_id).where(accounts.c.customer_id == uid)
         ):
             raise ValueError(
-                "Account already exists; seed does not replace credentials."
+                "Account already exists."
             )
         db.execute(
             insert(accounts).values(

@@ -160,3 +160,20 @@ After original database setup and Python installation, these still work:
 ```
 
 The system still answers all 16 business questions about customer spending/frequency, prospects/repeat buyers, inactivity/risk, observed lifetime value, favorite categories, product profit, co-purchases, declining sales, view conversion, recommendations and RFM segments.
+
+## Testing — Checkout rollback
+
+What happens if a product sells out after a customer adds it to their cart?
+
+The [checkout rollback test](https://github.com/Vineet2612/smart-ecommerce-analytics-sql-python-/blob/main/backend/tests/test_api.py#L123-L153) adds a mouse and a keyboard to the cart, then sets the keyboard stock to zero before checkout. It checks four outcomes.
+
+- The API rejects checkout with HTTP `409 Conflict`.
+- No order or payment is saved.
+- Mouse stock stays at five.
+- Both items remain in the cart.
+
+After installing the backend dependencies, run this command from the repository root with your Python virtual environment active. The test uses a temporary SQLite database, so you don't need to start MySQL.
+
+```bash
+python -m pytest -q backend/tests/test_api.py::test_rollback
+```

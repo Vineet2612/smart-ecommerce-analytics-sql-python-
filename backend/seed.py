@@ -82,15 +82,11 @@ def account(engine, email, password, role):
             select(customers.c.customer_id).where(customers.c.email == email)
         )
         if not uid:
-            raise ValueError(
-                "Register the account first or choose an existing email."
-            )
+            raise ValueError("Register the account first or choose an existing email.")
         if db.scalar(
             select(accounts.c.customer_id).where(accounts.c.customer_id == uid)
         ):
-            raise ValueError(
-                "Account already exists."
-            )
+            raise ValueError("Account already exists.")
         db.execute(
             insert(accounts).values(
                 customer_id=uid, password_hash=hasher.hash(password), role=role
